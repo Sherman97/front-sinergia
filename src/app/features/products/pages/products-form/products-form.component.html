@@ -1,0 +1,38 @@
+<p-card>
+  <h2 class="m-0">{{ isEdit ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="mt-3 grid" style="gap:1rem; max-width:32rem;">
+    <input pInputText placeholder="Nombre" formControlName="name" />
+    <input pInputText placeholder="SKU" formControlName="description" />
+
+    <!-- Tipo de producto -->
+    <p-dropdown
+      [options]="productTypes"
+      optionLabel="name"
+      optionValue="id"
+      placeholder="Tipo de producto"
+      formControlName="product_type_id">
+    </p-dropdown>
+    <small class="p-error" *ngIf="form.controls.product_type_id.errors?.['server']">
+      {{ form.controls.product_type_id.errors?.['server'] }}
+    </small>
+
+    <!-- Tipos de transporte (multi) -->
+    <p-multiSelect
+      [options]="transportTypes"
+      optionLabel="name"
+      optionValue="id"
+      display="chip"
+      defaultLabel="Tipos de transporte"
+      formControlName="transport_type_ids">
+    </p-multiSelect>
+    <small class="p-error" *ngIf="form.controls.transport_type_ids.errors?.['server']">
+      {{ form.controls.transport_type_ids.errors?.['server'] }}
+    </small>
+
+    <div class="flex gap-2">
+      <button pButton label="Guardar" icon="pi pi-save" type="submit" [disabled]="loading"></button>
+      <button pButton label="Cancelar" class="p-button-secondary" routerLink="/products" type="button"></button>
+    </div>
+  </form>
+</p-card>

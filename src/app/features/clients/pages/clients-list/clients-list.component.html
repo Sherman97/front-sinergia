@@ -1,0 +1,32 @@
+<p-toolbar class="mb-3">
+  <div class="p-toolbar-group-left">
+    <button pButton label="Nuevo" icon="pi pi-plus" routerLink="/clients/new"></button>
+  </div>
+</p-toolbar>
+
+<p-table
+  [value]="records"
+  [loading]="loading"
+  [paginator]="true"
+  [rows]="rows"
+  [totalRecords]="total"
+  [lazy]="true"
+  (onLazyLoad)="fetch($event)"
+>
+  <ng-template pTemplate="header">
+    <tr>
+      <th>Nombre</th><th>Email</th><th>Teléfono</th><th style="width:10rem">Acciones</th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-row>
+    <tr>
+      <td>{{ row.name }}</td>
+      <td>{{ row.email }}</td>
+      <td>{{ row.phone }}</td>
+      <td>
+        <button pButton icon="pi pi-pencil" class="p-button-text" [routerLink]="['/clients', row.id, 'edit']"></button>
+        <button pButton icon="pi pi-trash" class="p-button-text p-button-danger" (click)="remove(row.id)"></button>
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

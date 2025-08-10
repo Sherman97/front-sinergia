@@ -1,0 +1,60 @@
+<p-card>
+  <h2 class="m-0">{{ isEdit ? 'Editar Cliente' : 'Nuevo Cliente' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="mt-3 grid" style="gap:1rem; max-width:32rem;">
+    <div>
+      <input pInputText placeholder="Nombre" formControlName="name" />
+      <small class="p-error" *ngIf="form.controls.name.invalid && form.controls.name.touched">
+        {{ form.controls.name.errors?.['required'] ? 'Requerido' : '' }}
+      </small>
+    </div>
+
+    <div>
+      <input pInputText placeholder="Email" formControlName="email" />
+      <small class="p-error" *ngIf="form.controls.email.invalid && form.controls.email.touched">
+        {{ form.controls.email.errors?.['required'] ? 'Requerido' :
+           form.controls.email.errors?.['email'] ? 'Email inválido' : '' }}
+      </small>
+    </div>
+
+    <input pInputText placeholder="Teléfono" formControlName="phone" />
+
+    <div>
+      <input pInputText placeholder="Dirección" formControlName="address" />
+      <small class="p-error" *ngIf="form.controls.address.errors?.['server']">
+        {{ form.controls.address.errors?.['server'] }}
+      </small>
+    </div>
+
+    <div>
+      <p-dropdown
+        [options]="clientTypes"
+        optionLabel="description"
+        optionValue="id"
+        placeholder="Tipo de cliente"
+        formControlName="client_type_id">
+      </p-dropdown>
+      <small class="p-error" *ngIf="form.controls.client_type_id.errors?.['server']">
+        {{ form.controls.client_type_id.errors?.['server'] }}
+      </small>
+    </div>
+
+    <div>
+      <p-dropdown
+        [options]="geoScopes"
+        optionLabel="type"
+        optionValue="id"
+        placeholder="Alcance geográfico"
+        formControlName="geo_scope_id">
+      </p-dropdown>
+      <small class="p-error" *ngIf="form.controls.geo_scope_id.errors?.['server']">
+        {{ form.controls.geo_scope_id.errors?.['server'] }}
+      </small>
+    </div>
+
+    <div class="flex gap-2">
+      <button pButton label="Guardar" icon="pi pi-save" type="submit" [disabled]="loading"></button>
+      <button pButton label="Cancelar" class="p-button-secondary" routerLink="/clients" type="button"></button>
+    </div>
+  </form>
+</p-card>

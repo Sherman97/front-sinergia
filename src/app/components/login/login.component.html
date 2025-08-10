@@ -1,0 +1,32 @@
+<div class="surface-ground flex align-items-center justify-content-center min-h-screen p-4" style="background-color: #2C2C2C;">
+  <div class="card surface-card p-5 shadow-2 border-round w-full max-w-30rem"> <!-- Changed max-w-md to max-w-sm -->
+    <div class="flex flex-column align-items-center mb-5">
+      <span class="surface-100 border-circle shadow-2 mb-3 flex align-items-center justify-content-center" style="width: 3.5rem; height: 3.5rem;">
+        <i class="pi pi-globe text-2xl" style="color:#4F46E5"></i>
+      </span>
+      <h2 class="text-900 font-semibold mb-2">Login</h2>
+      <span class="text-600">Sistema de Envios</span>
+    </div>
+
+    <div class="text-center my-3 text-600 relative">
+      <hr />
+      <small class="surface-card px-2 absolute top-50 left-50" style="transform: translate(-50%, -50%); background: white;">
+        <i class="pi pi-spin pi-spinner" style="font-size: 2rem"></i>
+      </small>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="field mb-4">
+        <label for="email" class="block mb-2 text-600 font-bold text-sm">Email adress</label>
+        <input pInputText id="email" type="email" formControlName="email" placeholder="Enter your email" class="w-full" />
+      </div>
+
+      <div class="field mb-4 position-relative">
+        <label for="password" class="block mb-2 text-600 font-bold text-sm">Password</label>
+        <input pInputText id="password" type="password" formControlName="password"  class="w-full pr-8" />
+      </div>
+
+      <button pButton type="submit" label="Sign in" class="w-full mb-4" style="background: linear-gradient(90deg, #7C3AED 0%, #4338CA 100%); border:none;"></button>
+    </form>
+  </div>
+</div>

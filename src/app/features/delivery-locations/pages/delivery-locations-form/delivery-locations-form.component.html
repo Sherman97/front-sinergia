@@ -1,0 +1,45 @@
+<p-card>
+  <h2 class="m-0">{{ isEdit ? 'Editar Ubicación' : 'Nueva Ubicación' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="mt-3 grid" style="gap:1rem; max-width:32rem;">
+    <input pInputText placeholder="Nombre (opcional)" formControlName="name" />
+    <input pInputText placeholder="Location" formControlName="Ciudad" />
+
+    <p-dropdown
+      [options]="geoScopes"
+      optionLabel="type"
+      optionValue="id"
+      placeholder="Ámbito geográfico"
+      formControlName="geo_scope_id">
+    </p-dropdown>
+
+    <p-dropdown
+      [options]="transportTypes"
+      optionLabel="name"
+      optionValue="id"
+      placeholder="Tipo de transporte"
+      formControlName="transport_type_id">
+    </p-dropdown>
+
+    <input pInputText type="number" placeholder="Capacidad" formControlName="capacity" />
+
+    <!-- errores del backend -->
+    <small class="p-error" *ngIf="form.controls.location.errors?.['server']">
+      {{ form.controls.location.errors?.['server'] }}
+    </small>
+    <small class="p-error" *ngIf="form.controls.geo_scope_id.errors?.['server']">
+      {{ form.controls.geo_scope_id.errors?.['server'] }}
+    </small>
+    <small class="p-error" *ngIf="form.controls.transport_type_id.errors?.['server']">
+      {{ form.controls.transport_type_id.errors?.['server'] }}
+    </small>
+    <small class="p-error" *ngIf="form.controls.capacity.errors?.['server']">
+      {{ form.controls.capacity.errors?.['server'] }}
+    </small>
+
+    <div class="flex gap-2">
+      <button pButton label="Guardar" icon="pi pi-save" type="submit" [disabled]="loading"></button>
+      <button pButton label="Cancelar" class="p-button-secondary" routerLink="/delivery-locations" type="button"></button>
+    </div>
+  </form>
+</p-card>

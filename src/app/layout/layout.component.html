@@ -1,0 +1,16 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+
+<div class="min-h-screen flex surface-ground">
+  <!-- Sidebar -->
+  <aside class="surface-card shadow-2 p-3" style="width: 16rem;">
+    <div class="text-xl font-semibold mb-4">Sistema de Envíos</div>
+    <p-panelMenu [model]="menuItems"></p-panelMenu>
+  </aside>
+
+  <!-- Content -->
+  <section class="flex-1 p-4">
+    <p-menubar [model]="topItems" class="mb-3"></p-menubar>
+    <router-outlet></router-outlet>
+  </section>
+</div>
